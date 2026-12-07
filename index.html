@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="A student-to-student marketplace concept for StFX University in Antigonish, Nova Scotia.">
+    <title>CampusTrade — StFX student marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="CampusTrade home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>Campus<span class="brand-accent">Trade</span><small>STFX STUDENT MARKETPLACE</small></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#marketplace">Marketplace</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#network-lab">Network effects</a>
+          <button class="nav-verify" id="verify-open" type="button"><span aria-hidden="true">✦</span> Student verification</button>
+          <button class="button button-small button-light" id="header-create" type="button">＋ List an item</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <div class="eyebrow eyebrow-light"><span class="live-dot"></span> MADE FOR THE STFX COMMUNITY</div>
+            <h1>Good finds.<br><span>Close to home.</span></h1>
+            <p class="hero-lede">Buy, sell, and pass things along with the people who make Antigonish feel like home.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#marketplace">Explore the marketplace <span aria-hidden="true">→</span></a>
+              <button class="button button-ghost" id="hero-create" type="button">＋ Post a listing</button>
+            </div>
+            <div class="hero-note"><span aria-hidden="true">◎</span> A student marketplace concept for StFX University</div>
+          </div>
+          <aside class="hero-card" aria-label="Marketplace snapshot">
+            <div class="hero-card-top"><span class="mini-mark">CT</span><span class="market-open"><i></i> COMMUNITY MARKET</span></div>
+            <div class="hero-card-art" aria-hidden="true">
+              <div class="art-sun"></div><div class="art-book">📚</div><div class="art-mug">☕</div><div class="art-plant">🌿</div>
+              <div class="art-shelf"></div>
+            </div>
+            <div class="hero-card-caption"><div><span class="caption-label">CAMPUS FINDS</span><strong>Pass it on. Find your next.</strong></div><span class="caption-arrow" aria-hidden="true">↗</span></div>
+            <div class="hero-card-footer"><span>📍 Antigonish, Nova Scotia</span><span>● Student community</span></div>
+          </aside>
+        </div>
+        <div class="hero-bottom container">
+          <span>LESS WASTE, MORE GOOD FINDS</span><span class="hero-bottom-line"></span><span>BUY LOCAL · SELL LOCAL · STFX</span>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Marketplace highlights">
+        <div class="container trust-inner">
+          <div><span class="trust-icon">⌂</span><span><strong>Right around the corner</strong><small>Made for Antigonish campus life</small></span></div>
+          <div><span class="trust-icon">↻</span><span><strong>Give good things another go</strong><small>Keep useful items in circulation</small></span></div>
+          <div><span class="trust-icon">✳</span><span><strong>Community comes first</strong><small>Connect with fellow students</small></span></div>
+          <div class="concept-badge"><span aria-hidden="true">ⓘ</span> CLASS PROJECT DEMO</div>
+        </div>
+      </section>
+
+      <section class="market-section section-pad" id="marketplace">
+        <div class="container">
+          <div class="section-heading market-heading">
+            <div><div class="eyebrow">THE COMMUNITY MARKET</div><h2>Find your next <span>good thing.</span></h2><p>Pre-loved essentials, campus comforts, and unexpected finds—all in one place.</p></div>
+            <button class="button button-outline" id="create-listing" type="button"><span aria-hidden="true">＋</span> Create a listing</button>
+          </div>
+          <div class="market-toolbar">
+            <label class="search-box" for="search-input"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search textbooks, bikes, and more..." autocomplete="off"><kbd>⌘ K</kbd></label>
+            <div class="market-controls">
+              <label class="sort-label" for="sort-select">Sort by</label>
+              <select id="sort-select" aria-label="Sort listings">
+                <option value="recent">Most recent</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+            </div>
+          </div>
+          <div class="category-row" id="category-filters" role="group" aria-label="Filter by category">
+            <button class="category-chip active" type="button" data-category="All">All items <span id="all-count">12</span></button>
+            <button class="category-chip" type="button" data-category="Textbooks">📚 Textbooks</button>
+            <button class="category-chip" type="button" data-category="Electronics">⌁ Electronics</button>
+            <button class="category-chip" type="button" data-category="Furniture">⌂ Furniture</button>
+            <button class="category-chip" type="button" data-category="Clothing">✳ Clothing</button>
+            <button class="category-chip" type="button" data-category="Campus life">☕ Campus life</button>
+            <button class="category-chip favourites-filter" id="favourites-filter" type="button" aria-pressed="false">♡ Saved <span id="saved-count">0</span></button>
+          </div>
+          <div class="results-line"><span id="results-count">12 items</span><span class="demo-label"><span>i</span> Sample listings are for demonstration only</span></div>
+          <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">⌕</span><h3>No listings found</h3><p>Try a different search or category—or be the first to post something.</p>
+            <button class="button button-outline" id="empty-create" type="button">＋ Create a listing</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="network-section section-pad" id="network-lab">
+        <div class="container network-layout">
+          <div class="network-intro">
+            <div class="eyebrow eyebrow-light">THE MARKETPLACE EFFECT</div>
+            <h2>More people.<br><span>More possibility.</span></h2>
+            <p>A marketplace gets more useful as more people join. Adjust the sliders to see how buyers and sellers create value for each other.</p>
+            <div class="network-explainer"><span class="explainer-icon">↗</span><span><strong>That’s a network effect.</strong><small>Each new participant can make the community more valuable to everyone.</small></span></div>
+          </div>
+          <div class="simulator-card">
+            <div class="simulator-header"><div><span class="simulator-kicker">INTERACTIVE MODEL</span><h3>Network effects simulator</h3></div><span class="simulator-badge"><i></i> LIVE MODEL</span></div>
+            <p class="simulator-caption">Move the sliders and watch each side’s value change.</p>
+            <div class="slider-block">
+              <div class="slider-heading"><label for="buyers-slider"><span class="side-icon buyer-icon">↙</span> Buyers</label><strong><output id="buyers-output" for="buyers-slider">320</output><small> students</small></strong></div>
+              <input id="buyers-slider" type="range" min="0" max="1000" value="320">
+              <div class="slider-scale"><span>0</span><span>More buyers</span><span>1,000</span></div>
+            </div>
+            <div class="slider-block">
+              <div class="slider-heading"><label for="sellers-slider"><span class="side-icon seller-icon">↗</span> Sellers</label><strong><output id="sellers-output" for="sellers-slider">180</output><small> students</small></strong></div>
+              <input id="sellers-slider" type="range" min="0" max="1000" value="180">
+              <div class="slider-scale"><span>0</span><span>More sellers</span><span>1,000</span></div>
+            </div>
+            <div class="value-panels">
+              <div class="value-panel"><span>VALUE FOR BUYERS</span><strong><b id="buyer-value">28</b><small> / 100</small></strong><div class="value-track"><i id="buyer-value-bar"></i></div><small>More sellers mean more choice.</small></div>
+              <div class="value-panel"><span>VALUE FOR SELLERS</span><strong><b id="seller-value">39</b><small> / 100</small></strong><div class="value-track"><i id="seller-value-bar"></i></div><small>More buyers mean more opportunity.</small></div>
+            </div>
+            <div class="model-note">A simplified, illustrative model—not actual StFX marketplace data.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section section-pad" id="how-it-works">
+        <div class="container">
+          <div class="section-heading centered-heading"><div class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</div><h2>Simple by <span>design.</span></h2><p>A concept for connecting students around things worth passing along.</p></div>
+          <div class="steps-grid">
+            <article class="step-card"><div class="step-number">01</div><div class="step-art step-art-blue" aria-hidden="true">⌕</div><h3>Find a good thing</h3><p>Browse what other students have listed. Search by name or narrow the list by category.</p></article>
+            <article class="step-card"><div class="step-number">02</div><div class="step-art step-art-yellow" aria-hidden="true">＋</div><h3>Pass it along</h3><p>Have something useful? Create a listing with a price and a few details.</p></article>
+            <article class="step-card"><div class="step-number">03</div><div class="step-art step-art-green" aria-hidden="true">♡</div><h3>Save for later</h3><p>Keep track of interesting finds and build a little wishlist as you browse.</p></article>
+          </div>
+          <div class="simulation-note"><span aria-hidden="true">ⓘ</span><p><strong>Project prototype:</strong> verification and seller contact are simulated for this class demo. Listings, messages, and transactions are not reviewed or processed by StFX or CampusTrade.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span>Campus<span class="brand-accent">Trade</span><small>STFX STUDENT MARKETPLACE</small></span></a>
+        <p>A class project concept for a more connected campus community.</p>
+        <a class="footer-top" href="#home">Back to top ↑</a>
+      </div>
+      <div class="container footer-bottom"><span>© 2026 CampusTrade · BSAD 281 term project</span><span>StFX University · Antigonish, Nova Scotia</span><span>Demo only · No real transactions</span></div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="app-dialog" id="listing-dialog" aria-labelledby="listing-dialog-title">
+      <div class="dialog-head"><div><span class="eyebrow">PASS IT ALONG</span><h2 id="listing-dialog-title">Create a listing</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close dialog">×</button></div>
+      <p class="dialog-intro">Share something useful with the StFX community. This demo saves listings only in this browser.</p>
+      <form id="listing-form">
+        <label class="form-field">Item name<input name="title" type="text" maxlength="70" placeholder="e.g. Intro Economics textbook" required></label>
+        <div class="form-row">
+          <label class="form-field">Price (CAD)<div class="price-input"><span>$</span><input name="price" type="number" min="0" max="99999" step="0.01" placeholder="0.00" required></div></label>
+          <label class="form-field">Category<select name="category" required><option value="" disabled selected>Select one</option><option>Textbooks</option><option>Electronics</option><option>Furniture</option><option>Clothing</option><option>Campus life</option><option>Other</option></select></label>
+        </div>
+        <label class="form-field">Description<textarea name="description" maxlength="220" rows="3" placeholder="Condition, details, or what makes it useful..." required></textarea></label>
+        <label class="form-field">Your first name<input name="seller" type="text" maxlength="40" placeholder="e.g. Alex" required></label>
+        <p class="form-disclaimer"><span aria-hidden="true">ⓘ</span> Demo only. Do not enter personal or sensitive information. No real listing or transaction will be created.</p>
+        <div class="dialog-actions"><button class="button button-outline dialog-cancel" type="button">Cancel</button><button class="button button-primary" type="submit">Save demo listing <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog compact-dialog" id="verify-dialog" aria-labelledby="verify-dialog-title">
+      <div class="dialog-head"><div><span class="eyebrow">COMMUNITY TRUST</span><h2 id="verify-dialog-title">Student verification</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close dialog">×</button></div>
+      <div class="verify-illustration" aria-hidden="true">✳</div>
+      <p class="dialog-intro">In a real marketplace, student status could help build trust. For this class project, verification is a visual simulation only—there is no identity check.</p>
+      <div class="verification-preview"><span class="verified-check">✓</span><span><strong>StFX student</strong><small>Simulated status · not verified by StFX</small></span><span class="preview-tag">DEMO</span></div>
+      <div class="dialog-actions"><button class="button button-outline dialog-cancel" type="button">Not now</button><button class="button button-primary" id="simulate-verify" type="button">Show demo badge <span aria-hidden="true">→</span></button></div>
+    </dialog>
+
+    <dialog class="app-dialog compact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+      <div class="dialog-head"><div><span class="eyebrow">SAY HELLO</span><h2 id="contact-dialog-title">Contact seller</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close dialog">×</button></div>
+      <div class="contact-item" id="contact-item"></div>
+      <p class="dialog-intro">This is a simulated conversation for the class demo. Messages stay on this screen and are not sent to anyone.</p>
+      <div class="message-thread" id="message-thread" aria-live="polite"></div>
+      <form id="contact-form">
+        <label class="form-field" for="contact-message">Your message<textarea id="contact-message" name="message" maxlength="240" rows="3" placeholder="Hi! Is this still available?" required></textarea></label>
+        <div class="dialog-actions"><button class="button button-outline dialog-cancel" type="button">Close</button><button class="button button-primary" type="submit">Simulate message <span aria-hidden="true">→</span></button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
